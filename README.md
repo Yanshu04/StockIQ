@@ -1,73 +1,131 @@
-# Welcome to your Lovable project
+# StockIQ Dashboard
 
-## Project info
+A modern web-based stock market analytics dashboard built with React and Vite. Upload CSV data, track stock performance, and visualize market trends with interactive charts.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Overview
 
-## How can I edit this code?
+StockIQ Dashboard is designed for traders and investors who want quick insights into stock performance. The app supports CSV data imports, real-time ticker tracking, and comprehensive charting capabilities.
 
-There are several ways of editing your application.
+## Features
 
-**Use Lovable**
+- **CSV Data Import**: Upload stock market data in CSV format for analysis
+- **Multi-Ticker Support**: Track multiple stocks simultaneously
+- **Interactive Charts**: Visualize stock prices, trends, and technical indicators using Chart.js
+- **Responsive Dashboard**: Clean, modern UI that works on desktop and tablet
+- **Real-Time Updates**: Monitor stock performance with live data tracking
+- **Custom Watchlists**: Create and manage your own stock watchlists
+- **Technical Analysis**: Built-in support for various technical indicators
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Tech Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Frontend**: React 18 with Vite (fast build tool)
+- **Charts**: Chart.js with React wrapper (react-chartjs-2)
+- **Data Parsing**: Papa Parse for CSV handling
+- **Testing**: Vitest & React Testing Library
+- **Build**: Vite for optimized production builds
 
-**Use your preferred IDE**
+## Getting Started
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Prerequisites
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Node.js (v14 or higher)
+- npm or yarn
 
-Follow these steps:
+### Installation
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Yanshu04/StockIQ.git
+   cd stockiq-dashboard
+   ```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-# Step 3: Install the necessary dependencies.
-npm i
+3. **Start development server**
+   ```bash
+   npm run dev
+   ```
+   The app will open at `http://localhost:5173`
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+## Project Structure
+
+```
+src/
+├── components/          # React components
+│   ├── Header.jsx       # Top navigation
+│   ├── CSVUpload.jsx    # File upload component
+│   ├── DashboardPanels.jsx  # Main dashboard view
+│   └── ...              # Other UI components
+├── lib/                 # Utility functions
+├── App.jsx              # Main app component
+├── index.css            # Global styles
+└── main.jsx             # Entry point
 ```
 
-**Edit a file directly in GitHub**
+## Available Scripts
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- `npm run dev` - Start development server
+- `npm run build` - Create optimized production build
+- `npm run preview` - Preview production build locally
+- `npm test` - Run test suite once
+- `npm run test:watch` - Run tests in watch mode
 
-**Use GitHub Codespaces**
+## How to Use
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+1. **Upload CSV File**: Click the upload area and select your stock data CSV
+2. **Select Ticker**: Choose which stock symbol to analyze
+3. **View Analytics**: Explore charts and metrics on the dashboard
+4. **Add to Watchlist**: Favorite stocks for quick access
 
-## What technologies are used for this project?
+## Supported CSV Format
 
-This project is built with:
+Your CSV file should contain columns like:
+```
+Date,Symbol,Open,High,Low,Close,Volume
+2024-01-01,AAPL,150.00,152.50,149.80,151.90,1000000
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Development
 
-## How can I deploy this project?
+To contribute or extend the dashboard:
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+1. Create a feature branch: `git checkout -b feature/your-feature`
+2. Make your changes
+3. Run tests: `npm test`
+4. Push and create a Pull Request
 
-## Can I connect a custom domain to my Lovable project?
+## Performance
 
-Yes, you can!
+- Fast initial load with Vite's optimized bundling
+- Lazy-loaded components for better performance
+- Efficient chart rendering with Chart.js
+- Optimized CSV parsing with Papa Parse
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Browser Support
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- Chrome/Edge (latest)
+- Firefox (latest)
+- Safari (latest)
+
+## Future Enhancements
+
+- Real-time API integration for live stock data
+- Advanced technical indicators
+- Portfolio tracking
+- Price alerts and notifications
+- Export analytics reports
+
+## License
+
+MIT License - feel free to use this in your projects
+
+## Questions?
+
+Found a bug or have a feature request? Open an issue on GitHub!
+
+---
+
+**Happy investing! 📈**
