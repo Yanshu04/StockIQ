@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   STOCK ANALYSIS DASHBOARD — DESIGN SYSTEM
+   Dark financial / trading aesthetic
+   All colors: HSL
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background:        220 30% 7%;
+    --foreground:        210 20% 92%;
+
+    --card:              220 28% 10%;
+    --card-foreground:   210 20% 92%;
+
+    --popover:           220 28% 10%;
+    --popover-foreground: 210 20% 92%;
+
+    /* Brand — electric blue */
+    --primary:           210 100% 56%;
+    --primary-foreground: 220 30% 7%;
+
+    /* Secondary surface */
+    --secondary:         220 25% 15%;
+    --secondary-foreground: 210 15% 75%;
+
+    /* Muted */
+    --muted:             220 20% 14%;
+    --muted-foreground:  215 15% 50%;
+
+    /* Accent — electric teal */
+    --accent:            174 80% 44%;
+    --accent-foreground: 220 30% 7%;
+
+    /* Destructive */
+    --destructive:       0 75% 55%;
+    --destructive-foreground: 210 20% 95%;
+
+    --border:            220 20% 18%;
+    --input:             220 20% 16%;
+    --ring:              210 100% 56%;
+
+    --radius: 0.6rem;
+
+    /* ── Domain-specific tokens ── */
+    /* Positive / gain */
+    --gain:              145 72% 42%;
+    --gain-muted:        145 60% 14%;
+    --gain-foreground:   145 72% 85%;
+
+    /* Negative / loss */
+    --loss:              0 72% 55%;
+    --loss-muted:        0 55% 13%;
+    --loss-foreground:   0 80% 88%;
+
+    /* Neutral / amber */
+    --neutral:           38 90% 56%;
+    --neutral-muted:     38 60% 13%;
+    --neutral-foreground: 38 90% 85%;
+
+    /* Chart specific */
+    --chart-line:        210 100% 60%;
+    --chart-ma20:        38 90% 56%;
+    --chart-ma50:        280 70% 65%;
+    --chart-volume:      210 60% 30%;
+    --chart-grid:        220 20% 16%;
+
+    /* Glass / panel effect */
+    --panel-bg:          220 28% 9%;
+    --panel-border:      220 20% 18%;
+
+    /* Sidebar (unused but required by shadcn) */
+    --sidebar-background: 220 30% 7%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary:    210 100% 56%;
+    --sidebar-primary-foreground: 220 30% 7%;
+    --sidebar-accent:     220 25% 15%;
+    --sidebar-accent-foreground: 210 15% 75%;
+    --sidebar-border:     220 20% 18%;
+    --sidebar-ring:       210 100% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Monospace for numbers & tickers */
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar        { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track  { background: hsl(var(--background)); }
+  ::-webkit-scrollbar-thumb  { background: hsl(var(--border)); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+}
+
+/* ── Utility classes via design tokens ── */
+@layer utilities {
+  .text-gain    { color: hsl(var(--gain)); }
+  .text-loss    { color: hsl(var(--loss)); }
+  .text-neutral { color: hsl(var(--neutral)); }
+
+  .bg-gain-muted    { background: hsl(var(--gain-muted)); }
+  .bg-loss-muted    { background: hsl(var(--loss-muted)); }
+  .bg-neutral-muted { background: hsl(var(--neutral-muted)); }
+
+  .border-gain    { border-color: hsl(var(--gain)); }
+  .border-loss    { border-color: hsl(var(--loss)); }
+  .border-neutral { border-color: hsl(var(--neutral)); }
+
+  /* Glowing card */
+  .glow-primary {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / .15),
+                0 4px 24px hsl(var(--primary) / .08);
+  }
+  .glow-gain {
+    box-shadow: 0 0 0 1px hsl(var(--gain) / .2),
+                0 4px 24px hsl(var(--gain) / .08);
+  }
+  .glow-loss {
+    box-shadow: 0 0 0 1px hsl(var(--loss) / .2),
+                0 4px 24px hsl(var(--loss) / .08);
+  }
+
+  /* Panel / glass surface */
+  .panel {
+    background: hsl(var(--panel-bg));
+    border: 1px solid hsl(var(--panel-border));
+    border-radius: var(--radius);
+  }
+
+  /* Ticker badge */
+  .ticker-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Signal meter bar */
+  .signal-bar {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(
+      to right,
+      hsl(var(--loss)) 0%,
+      hsl(var(--neutral)) 50%,
+      hsl(var(--gain)) 100%
+    );
+  }
+
+  /* Animated pulse for live data */
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: hsl(var(--gain));
+    animation: pulse-live 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse-live {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.75); }
+  }
+
+  /* Fade-in animation */
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out both;
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Slide-in from left */
+  .animate-slide-in {
+    animation: slide-in 0.35s ease-out both;
+  }
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+}
